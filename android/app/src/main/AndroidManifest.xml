@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:usesCleartextTraffic="true"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+            android:name=".MainActivity"
+            android:label="@string/title_activity_main"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:launchMode="singleTask"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- B50 分享导入入口（主路径 §2.5）：在相册 app 全选 → 分享 → 本 app；单张与多选两条 filter -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+
+        </activity>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths"></meta-data>
+        </provider>
+
+        <!-- B50 剪贴板专用 provider（§2.3.1 · D15）：exported="true" 且不声明 readPermission 是刻意的——
+             剪贴板没有 Intent 授权通道，改成 exported="false" 或加权限会让「复制到微信」直接读取失败，
+             而复制是本 app 的主动作。安全面 = 只服务 stickers/ 下内容哈希命名的单文件，不实现列表。 -->
+        <provider android:name=".StickerClipProvider" android:authorities="${applicationId}.stickerclip" android:exported="true" />
+    </application>
+
+    <!-- Permissions -->
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- 相册访问（设计 §1.6 权限三分支，Phase B 真机验证）：13+ 新媒体权限，旧设备存留权限止于 API 32 -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
+    <!-- 安装未知应用（B15 更新链 · 设计 1.5）：Android 8+ 调起安装器守门权限——权限 4→5 唯一新增（判据 6） -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Android 11+ 包可见性（T-UPDATE-B 实测定因）：隐式 Intent 的 resolve 只在本 app 可见域内——
+         不声明则系统安装器不可见 → installApk 报 No Activity / VIEW 被域内宽 filter 应用抢答（Resolver 无安装器选项） -->
+    <queries>
+        <!-- 显式包名（intent 型声明在本 ROM 未放行 Resolver 候选——实测补） -->
+        <package android:name="com.miui.packageinstaller" />
+        <package android:name="com.google.android.packageinstaller" />
+        <package android:name="com.android.packageinstaller" />
+        <intent>
+            <action android:name="android.intent.action.INSTALL_PACKAGE" />
+            <data android:mimeType="application/vnd.android.package-archive" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="application/vnd.android.package-archive" />
+        </intent>
+        <!-- B50 选图入口（§2.5）：启动隐式 Intent 同样受可见域约束（本 ROM 实测教训见上）——照片选择器与文件选择器需可见 -->
+        <intent>
+            <action android:name="android.provider.action.PICK_IMAGES" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.GET_CONTENT" />
+            <data android:mimeType="image/*" />
+        </intent>
+    </queries>
+</manifest>

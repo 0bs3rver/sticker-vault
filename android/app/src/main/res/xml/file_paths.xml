@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="my_cache_images" path="." />
+    <!-- B50 导入副本：分享链 file 分支的 FileProvider URI（缺失则 getUriForFile 抛 IllegalArgumentException） -->
+    <files-path name="imported_stickers" path="stickers/" />
+</paths>

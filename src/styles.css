@@ -1,0 +1,465 @@
+:root {
+  --bg: #111418;
+  --card: #1c2128;
+  --text: #e6e6e6;
+  --muted: #9aa4b2;
+  --accent: #4f8cff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+#nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* B16 pen②：tabs 容器 + 公告钮两端——公告恒首行右端不掉队（替换 flex-wrap 自然换行掉队） */
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #2a303a;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+
+.nav-tabs { /* B16：五 tab 自包容器——最坏内部换行，不挤压公告钮位置 */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+#nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 10px; /* B16：411dp 收紧——五 tab + 公告钮一行装下（原 6/14 溢出 21px 致「导入」孤行） */
+  border-radius: 8px;
+}
+
+/* B71：窄屏缩水平 padding 救「导入」孤行 —— 实测改前需 376px（视口口径：5×52 + 4×6 + 公告 52 + #nav gap 8 + padding 32），360dp 差 16px；
+   5 个 tab 52 → 44px 省 40px ⇒ 改后需 336px（公告是 button 不受本查询影响），360dp 余 24px ⇒ 单行装下；320dp 仍差 16px（极窄兜底）。
+   411dp 不受影响（媒体查询不触发）。不缩字号/不改文案/不换图标 —— 只减装饰，不动信息。 */
+@media (max-width: 380px) {
+  #nav a { padding: 4px 6px; }
+}
+
+#nav a:hover { background: var(--card); color: var(--text); }
+
+#nav a.active { background: var(--accent); color: #fff; }
+
+#app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* B57 启动加载提示：仅在 #app 被清空之前可见（首次 render 即移除） */
+#boot-splash {
+  margin: 48px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.view h1 { margin-bottom: 16px; font-size: 1.4rem; }
+
+.empty {
+  color: var(--muted);
+  padding: 48px 0;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  /* B9 列宽修复（设计 1.5 · D7）：min 110 → 411dp 内容宽 379 下 3 列 119.67（120 差 1px 恒 2 列、140 恒 2 列已否决） */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 116px), 1fr));
+  gap: 10px;
+}
+
+/* 分页哨兵（B9 设计 1.2 · §9）：.grid 之后兄弟，不占 grid 格不参与列计数 */
+.grid-sentinel { height: 1px; }
+
+/* 设置页表单 */
+.form-group {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.form-group h2 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+
+.field {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid #2a303a;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.field input:focus { outline: 1px solid var(--accent); }
+
+.field-error {
+  display: block;
+  color: #ff7b72;
+  font-size: 0.8rem;
+  min-height: 1em;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.actions button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.actions button:hover { filter: brightness(1.1); }
+
+#conn-status {
+  min-height: 1.4em;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.storage-error {
+  color: #ff7b72;
+  background: #2a1518;
+  border: 1px solid #5a2a2f;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+
+/* 丢失提示横幅（图库 / 导入两页同款，设计 §1.4） */
+.notice {
+  background: #2a2418;
+  border: 1px solid #5a4a2f;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.notice button {
+  padding: 4px 12px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* 导入页相册开放行（设计 §9） */
+.album-row {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  list-style: none;
+}
+
+.album-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+#album-open-list { margin-bottom: 12px; }
+
+#scan-status {
+  min-height: 1.4em;
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+/* 图库卡片（缩略图 + 单条移除，设计 1.5 / 1.6） */
+.card {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0; /* grid item 自动最小尺寸归零（B9 1.5 双落点之一）：卡不撑破轨道 */
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  min-width: 0; /* flex item 替换元素自动最小尺寸归零（B9 1.5 双落点之二）：图不溢出邻卡 */
+}
+
+/* 加载中态（B9 1.3 · D4）：无 src + 底色，非终态；终态恒 img[src]（REQ 2.4 红线）。
+   opacity:0 = 抑制 UA 对无源 img 的绘制（破图图标 + alt 文件名文字，实测截图取证，违 §9「无字母」）；
+   卡底同为 --card，透出即设计要的底色盒位；src 落上后选择器失配 → 自动恢复真实图。 */
+.card img:not([src]) { background: var(--card); opacity: 0; }
+
+.btn-remove {
+  padding: 6px 8px;
+  border: 1px solid #5a2a2f;
+  border-radius: 6px;
+  background: #2a1518;
+  color: #ff7b72;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-remove:hover { filter: brightness(1.2); }
+
+/* 标注页进度/状态/动作（设计 §9） */
+.annotate-progress-row {
+  display: flex;
+  gap: 16px;
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.annotate-progress-row[hidden] { display: none; }
+
+#annotate-failed { color: var(--muted); }
+
+#annotate-status {
+  min-height: 2.8em; /* B68：两行高（「标注中…」+ 指标行），防行数变化带动布局 */
+  font-variant-numeric: tabular-nums; /* B68：数字等宽，同一块内的跳动不再推字宽 */
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+/* B68 二轮：指标块各自独立占位 —— 位数变化（9→10、99→100）不推挤相邻块 */
+#annotate-status .st-title { display: block; }
+#annotate-status .st-metrics { display: flex; flex-wrap: wrap; gap: 0 0.5em; }
+#annotate-status .st-seg { display: inline-block; text-align: left; }
+#annotate-status .st-seg + .st-seg::before { content: '· '; color: var(--muted); }
+#annotate-status .st-done { min-width: 13ch; }   /* 已标 9999/9999 */
+#annotate-status .st-median { min-width: 15ch; } /* 单请求中位 59.88s */
+#annotate-status .st-retry { min-width: 9ch; }   /* 重试 999 次 */
+#annotate-status .st-egress { min-width: 11ch; }  /* 外呼 9999 次（B77 §2.5） */
+#annotate-status .st-timeout { min-width: 10ch; } /* 超时 999 次（B77 §2.5） */
+
+/* 搜索页输入/结果/空态（B5 1.6，结果网格复用 .grid/.card） */
+.search-bar { margin-bottom: 12px; }
+
+#search-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #2a303a;
+  background: var(--card);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+#search-input:focus { outline: 1px solid var(--accent); }
+
+#search-count {
+  min-height: 1.4em;
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.hint {
+  color: var(--muted);
+  padding: 48px 0;
+  text-align: center;
+}
+
+.card .tag-row {
+  font-size: 0.85rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 详情页（B4 1.2~1.4）：缩略图 + 三件套查看/编辑 + 状态行（错误态 .error） */
+#detail-image {
+  width: min(240px, 60%);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.detail .field textarea {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  margin-top: 4px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid #2a303a;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.detail .field textarea:focus { outline: 1px solid var(--accent); }
+
+/* 详情页备注框（B76 §8「textarea 两行高」）：行高由 rows=2 决定，去掉描述框的 72px 底高 */
+#detail-hint { min-height: 0; }
+
+#detail-ocr {
+  margin-top: 4px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid #2a303a;
+  background: var(--card);
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#detail-status {
+  min-height: 1.4em;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+#detail-status.error { color: #ff7b72; }
+
+/* 界面返回按钮（B7 1.7）：详情页两渲染分支首子元素（h1 / .empty 之前）；边框/底色对齐 .card-actions button */
+#btn-back {
+  padding: 6px 10px;
+  border: 1px solid #2a303a;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+#btn-back:hover { filter: brightness(1.2); }
+
+/* 发送（B6 §9）：卡按钮行 + 可点图指针 + 全局轻提示 #send-toast */
+.card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.card-actions button {
+  flex: 1;
+  white-space: nowrap; /* B9 1.5：3 列下 96.4 ≤ 103.67 恒单行不截断（AC-4 机验 scrollWidth ≤ clientWidth） */
+  padding: 6px 8px;
+  border: 1px solid #2a303a;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.card-actions button:hover { filter: brightness(1.2); }
+
+.card img,
+#detail-image { cursor: pointer; }
+
+#send-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  max-width: min(90vw, 480px);
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid #2a303a;
+  color: var(--text);
+  z-index: 20;
+}
+
+#send-toast.error {
+  border-color: #5a2a2f;
+  color: #ff7b72;
+}
+
+/* 已移除页行（B28 §2.3）：单行 flex 排布——名称/说明 + 动作钮；钮样式复用行上的 .actions button */
+.removed-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--card);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  list-style: none;
+}
+
+/* A1 Key 获取指引区块（B25 设计 §3.1）：常驻可见；独立类名 `.vision-guide`（不占 `.view-desc` 形态计数） */
+.vision-guide { background: var(--card); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+.vision-guide p { margin: 0 0 6px; font-size: 0.9rem; }
+.view a { color: var(--accent); }
+
+/* B26 数据安全 / 关于与支持（§2.1 三组样式）：区行（左标右值）+ 危险钮 + 页内确认块 */
+.section-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.section-row + .section-row { border-top: 1px solid #2a303a; }
+.section-row > span:first-child { color: var(--muted); }
+.section-row > span:last-child { color: var(--text); }
+.section-row a { color: var(--accent); }
+
+.actions .btn-danger {
+  background: #2a1518;
+  border: 1px solid #5a2a2f;
+  color: #ff7b72;
+}
+
+.confirm-block {
+  background: #2a2418;
+  border: 1px solid #5a4a2f;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.confirm-block[hidden] { display: none; }
+.confirm-block p { font-size: 0.9rem; }

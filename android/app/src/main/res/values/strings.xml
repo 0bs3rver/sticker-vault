@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">表情锦囊</string>
+    <string name="title_activity_main">表情锦囊</string>
+    <string name="package_name">com.obs3rver.stickervault</string>
+    <string name="custom_url_scheme">com.obs3rver.stickervault</string>
+</resources>

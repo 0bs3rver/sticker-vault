@@ -1,0 +1,41 @@
+# 依赖
+node_modules/
+test-results/
+playwright-report/
+
+# 构建产物
+dist/
+android/app/build/
+android/build/
+android/.gradle/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+local.properties
+
+# 日志
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 运行时数据（图片等个人素材绝不进 git）
+data/
+*.db
+
+# 个人素材与图片目录不进 git
+image/
+
+# ThinCoder 临时区（诊断探针 / 真机截图，不进 git）
+.thincoder/
+
+# 发布签名（B15 设计 1.2 双 gitignore：密钥资产绝不入库——序不可反，先落 ignore 再生成 keystore）
+*.keystore
+*.jks
+android/keystore.properties
+

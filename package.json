@@ -1,0 +1,21 @@
+{
+  "name": "sticker-vault",
+  "private": true,
+  "version": "0.10.13",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "description": "个人安卓表情包管理 app：AI 标注 + 语义搜索 + 一键分享（纯静态 HTML + JS，无框架零编译）",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test tests/unit/*.test.js tests/unit/*.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.5.2",
+    "@capacitor/cli": "8.5.2",
+    "@capacitor/core": "8.5.2"
+  }
+}

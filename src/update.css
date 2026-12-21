@@ -1,0 +1,65 @@
+/* B15 更新提示条样式（设计 1.5 · D6 · §9）：#update-banner 全部落此——styles.css 零续增（377 > 300 拆分阈值）；
+   挂 body 底部 fixed；层级 z-index 15 < #send-toast(20)（§9 互不遮挡：banner 底部、toast 层级在其上）。 */
+
+#update-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(440px, calc(100% - 32px));
+  background: var(--card);
+  border: 1px solid #2a303a;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  z-index: 15;
+}
+
+.update-main {
+  color: var(--text);
+  font-size: 0.98rem;
+}
+
+.update-sub {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin-top: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.update-progress {
+  color: var(--accent);
+  font-size: 0.9rem;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.update-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.update-actions button {
+  padding: 7px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.update-actions button:hover { filter: brightness(1.1); }
+
+/* 次要钮（稍后/关闭/取消）弱化——guidance.css #btn-guide-prev 同款形态 */
+.update-actions .btn-update-later,
+.update-actions .btn-update-close,
+.update-actions .btn-update-cancel {
+  background: var(--bg);
+  border-color: #2a303a;
+  color: var(--muted);
+}

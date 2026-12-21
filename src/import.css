@@ -1,0 +1,67 @@
+/*
+ * B50 导入面板样式（导入页第一位）——按既有每特性一档的先例独立成档（guidance.css / update.css 同款），
+ * 不改 styles.css 这个公共大档。
+ * 分享路径是主推路径：用卡片分量的纯文字说明块承载；真按钮只有「选择图片」——
+ * app 内无法拉起别的 app 的分享面板，说明块做成按钮必然是死按钮（2026-10-25 用户裁定）。
+ */
+#import-share-hint {
+  background: var(--card);
+  border: 1px solid #2a303a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+
+#import-share-hint strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+#import-share-hint p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+#import-staged-list {
+  list-style: none;
+  margin: 4px 0 12px;
+}
+
+#import-staged-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+#import-staged-list button {
+  border: none;
+  border-radius: 6px;
+  background: #2a303a;
+  color: var(--text);
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+#import-progress {
+  min-height: 1.4em;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+#import-failures {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+/* 导入页分隔线：旧扫描块在面板下方保留（设计 §2.7 「── 分隔 ──」） */
+.section-sep {
+  border: none;
+  border-top: 1px solid #2a303a;
+  margin: 18px 0;
+}
