@@ -17,7 +17,7 @@ npm ci
 npm test                           # 逻辑层单元测试（node --test）
 npx playwright install chromium    # 首次运行 e2e 时安装对应版本的 Chromium
 npx playwright test                # 端到端测试（fixture 驱动，不连真机）
-npm run dev                        # 本地预览（默认 http://127.0.0.1:4173）
+npm run dev                        # 本地预览（默认 http://127.0.0.1:5173）
 ```
 
 修改 `src/` 后如需同步到 Android 壳工程，须执行 `npx cap sync android`。
