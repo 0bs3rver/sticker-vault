@@ -2,7 +2,14 @@
 
 表情包太多，找不到想发的那张？
 
-**表情锦囊**是一款安卓本地表情包管理工具（Capacitor 8 + 纯静态零构建 Web 前端）。它给每张表情包自动打上中文标签、描述和图上的文字，输入当时会打的词就能搜出想要的那张，点一下复制到剪贴板，回聊天软件直接粘贴发送。
+**表情锦囊**是一款安卓本地表情包管理工具。它给每张表情包自动打上中文标签、描述和图上的文字，输入当时会打的词就能搜出想要的那张，点一下复制到剪贴板，回聊天软件直接粘贴发送。
+
+---
+
+## 下载安装
+
+- 在本仓库右侧 **Releases** 中下载最新版本的 `.apk` 安装包，传输到安卓手机上直接安装即可（需 Android 7.0 及以上）。
+- 也可通过官方网站下载，或直接在应用内接收新版本更新。
 
 ---
 
@@ -21,7 +28,7 @@
 - **关键词检索**：标签全等排最前，其次按标签子串、图上文字（OCR）、用途描述综合排序；同词命中越多排得越靠前。
 - **详情页纠错与重标**：标签和描述可以随时修改，保存后立刻生效；支持写备注并单张重新标注。
 - **移除与恢复**：从图库移除某张图后不再出现在搜索里，但保留最近 50 张标注快照，误删可在「已移除」页找回。
-- **备份与诊断日志**：支持一键导出/导入标注 JSON 备份，以及导出最近 1000 条请求诊断日志。
+- **备份与诊断日志**：支持一键导出/导入标注备份，以及导出最近 1000 条请求诊断日志。
 - **完全离线浏览**：浏览、搜索、复制、分享与本地备份都在手机本机完成，断网照常使用。
 
 ---
@@ -36,43 +43,8 @@
 
 ## 数据与隐私
 
-- **无账号、无注册**：图片和标注结果全部保存在手机本地的 IndexedDB 与应用私有存储中。
+- **无账号、无注册**：图片和标注结果全部保存在你的手机本地存储中。
 - **只传你导入的图**：应用不会扫描或读取未导入的相册内容；标注阶段仅将你主动导入的图片发往你在设置页填写的 AI 视觉服务，由你的模型服务商按量计费。
-- **WebView 明文开关说明**：应用保留 `android:usesCleartextTraffic="true"` 与 `MIXED_CONTENT_ALWAYS_ALLOW`，以兼容用户自配的 `http://` 模型端点；默认接口与更新检查均走 `https://`。
-
----
-
-## 本地开发与构建
-
-项目采用 **纯静态 Web 前端 + Capacitor 8**，前端零构建（原生 ES Modules + 手写 DOM + JSDoc）。
-
-### 前端运行与测试
-
-环境要求：Node.js ≥ 20。
-
-```sh
-npm ci
-npm test                           # 逻辑层单元测试（node --test）
-npx playwright install chromium    # 首次运行 e2e 时安装对应版本的 Chromium
-npx playwright test                # 端到端测试（fixture 驱动，不连真机）
-npm run dev                        # 本地预览（默认 http://127.0.0.1:4173）
-```
-
-### Android 同步与打包
-
-环境要求：JDK 21、Android SDK（API 36）。
-
-```sh
-npm ci
-npx cap sync android
-cd android
-./gradlew assembleDebug          # macOS / Linux
-gradlew.bat assembleDebug        # Windows
-```
-
-- `src/vendor/capacitor.js` 为手工打包的 `@capacitor/core` 浏览器桥接（MIT License），请保持原样不要覆盖。
-- `android/gradle/wrapper/gradle-wrapper.properties` 使用腾讯云 Gradle 镜像，`android/build.gradle` 使用阿里云 Maven 镜像；海外环境可按需切换回官方源。
-- Release 构建通过本地 `android/keystore.properties`（与 `*.keystore` 均不入库）读取签名配置；缺少该文件时 release 构建会显式报错（fail-closed）。
 
 ---
 
@@ -80,3 +52,4 @@ gradlew.bat assembleDebug        # Windows
 
 - **问题反馈**：欢迎通过本仓库的 **GitHub Issues** 提交问题或建议。
 - **开源许可**：本项目采用 **GNU Affero General Public License v3.0 only**（`AGPL-3.0-only`）发布，完整条款见 [LICENSE](LICENSE)；第三方开源组件声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- **本地开发与构建**：见 [DEVELOPMENT.md](DEVELOPMENT.md)。
